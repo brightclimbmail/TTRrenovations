@@ -1,7 +1,7 @@
 /* TTR Renovations — site interactions (no dependencies) */
 (() => {
   const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
-  const track = (name, params = {}) => { if (typeof window.gtag === 'function') window.gtag('event', name, params); };
+  const track = (name, params = {}) => { if (typeof window.gtag === 'function') window.gtag('event', name, { transport_type: 'beacon', ...params }); };
 
   // Photo fallback: show a labeled placeholder instead of a broken image
   const miss = img => img.closest('.media')?.classList.add('is-missing');
