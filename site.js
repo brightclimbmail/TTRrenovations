@@ -71,7 +71,7 @@
   };
   form.addEventListener('input', () => { if (!started) { started = true; track('form_start'); } });
   form.addEventListener('change', e => { if (e.target.name === 'project_type' && cur === 0) setTimeout(() => { validate(steps[0]) && show(1); $('#f-town')?.focus(); }, 180); });
-  next.addEventListener('click', () => validate(steps[cur]) && show(cur + 1));
+  next.addEventListener('click', () => cur < steps.length - 1 && validate(steps[cur]) && show(cur + 1));
   prev.addEventListener('click', () => show(cur - 1));
   show(0);
 
@@ -85,11 +85,11 @@
     form.setAttribute('aria-busy', 'true'); submit.textContent = 'Sending…'; status.textContent = 'Sending your request…';
     try {
       const res = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-      if (!res.ok) throw new Error(res.status);
+      if (!res.ok) { let d = ''; try { const j = await res.json(); d = (j.errors || []).map(x => x.message).join(' ') || j.error || ''; } catch {} throw new Error(d || ('HTTP ' + res.status)); }
       track('generate_lead', { project_type: form.project_type.value });
       location.href = TTR.thanks;
-    } catch {
-      status.classList.add('error'); status.textContent = 'Something went wrong sending your request. Please try again, or call us directly.';
+    } catch (err) {
+      status.classList.add('error'); status.textContent = 'Something went wrong sending your request. Please try again, or call us directly.' + (err && err.message ? ' (' + err.message + ')' : '');
       form.removeAttribute('aria-busy'); submit.textContent = 'Send My Request';
     }
   });

@@ -364,3 +364,4 @@ legend{font:600 1.8rem/1.2 var(--serif);color:var(--ink);margin-bottom:1.2rem;pa
 .big-link a{font:600 1.7rem var(--serif);color:var(--gold-deep);text-decoration:none;word-break:break-word}
 .narrow.left,.narrow .lede-dark{text-align:left}
 @media(max-width:899px){.side-card{position:static}}
+[hidden]{display:none!important}
