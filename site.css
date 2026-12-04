@@ -365,3 +365,7 @@ legend{font:600 1.8rem/1.2 var(--serif);color:var(--ink);margin-bottom:1.2rem;pa
 .narrow.left,.narrow .lede-dark{text-align:left}
 @media(max-width:899px){.side-card{position:static}}
 [hidden]{display:none!important}
+.ba-img .ba-pane{background-size:cover;background-position:center}
+.ba-img .ba-pane::before{content:none}
+.ba-section{background:var(--white)}
+.ba-img{max-width:560px;width:100%;justify-self:center}
