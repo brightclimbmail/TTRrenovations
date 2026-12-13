@@ -139,7 +139,7 @@ p{margin:0 0 1.1em}
 /* Values */
 .value-grid{list-style:none;margin:0;padding:0;display:grid;gap:2.4rem 2rem}
 @media(min-width:600px){.value-grid{grid-template-columns:1fr 1fr}}
-.ic{color:var(--gold-deep);width:96px;height:96px;padding:16px;margin-bottom:1.2rem;border:1px solid var(--gold);border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,var(--stone));box-shadow:0 10px 24px rgba(138,109,59,.14)}
+.ic{display:grid;place-items:center;width:84px;height:84px;margin-bottom:1.2rem;border-radius:50%;background:var(--ink);color:var(--brass);box-shadow:0 0 0 1px var(--gold),0 0 0 6px var(--ivory),0 0 0 7px rgba(194,160,106,.45),0 12px 26px rgba(23,23,23,.18)}
 .value h3{font-size:1.45rem;margin-bottom:.4rem}
 .value p{font-size:.97rem;color:var(--muted);margin:0}
 
