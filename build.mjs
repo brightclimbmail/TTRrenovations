@@ -52,7 +52,7 @@ function footer(r, est) {
     <div><p class="footer-h">Service Areas</p><ul>${locations.filter(l => l.tier === 1).map(l => `<li><a href="${r}service-areas/${l.slug}/">${l.name}, CT</a></li>`).join('')}<li><a href="${r}service-areas/">All service areas</a></li></ul></div>
     <div><p class="footer-h">Company</p><ul><li><a href="${r}about/">About TTR</a></li><li><a href="${r}projects/">Our Work</a></li><li><a href="${est}">Request an Estimate</a></li><li><a href="${r}contact/">Contact</a></li><li><a href="${r}privacy/">Privacy Policy</a></li></ul></div>
   </div>
-  <div class="wrap footer-base"><p>© ${y} ${site.name}. All rights reserved.</p><p>Website by Bright Climb</p></div>
+  <div class="wrap footer-base"><p>© ${y} ${site.name}. All rights reserved.</p><p><a href="https://brightclimb.com" target="_blank" rel="noopener">Powered by Bright Climb</a></p></div>
 </footer>
 <div class="mobile-bar"><a href="${tel}" data-track="phone">Call Now</a><a href="${est}" data-track="cta_mobilebar">Request Estimate</a></div>`;
 }
